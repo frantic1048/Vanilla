@@ -33,10 +33,10 @@ let { Order, .. } = import "../order.contract.ncl" in
 
           font = {
             size = 16.0,
-            bold = { family = "Fantasque Sans Mono", style = "Bold" },
-            bold_italic = { family = "Fantasque Sans Mono", style = "Bold Italic" },
-            italic = { family = "Fantasque Sans Mono", style = "Italic" },
-            normal = { family = "Fantasque Sans Mono", style = "Regular" },
+            bold = { family = "Iosevka Term Slab", style = "Bold" },
+            bold_italic = { family = "Iosevka Term Slab", style = "Bold Italic" },
+            italic = { family = "Iosevka Term Slab", style = "Italic" },
+            normal = { family = "Iosevka Term Slab", style = "Regular" },
           },
         }
       },

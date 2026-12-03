@@ -250,7 +250,7 @@ load_plugins {
 // Choose the theme that is specified in the themes section.
 // Default: default
 // 
-theme "everforest-dark"
+theme "ao"
  
 // Choose the base input mode of zellij.
 // Default: normal
@@ -274,3 +274,9 @@ attach_to_session true
 // Default: true
 // 
 show_startup_tips false
+
+terminal {
+    font "Iosevka Term Slab"
+    font_size 18
+    opacity 0.7
+}

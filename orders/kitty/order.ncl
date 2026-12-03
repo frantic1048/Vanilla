@@ -12,6 +12,8 @@ let { Order, .. } = import "../order.contract.ncl" in
         # - ctrl+shift+f5 (⌃+⌘+, on macOS)
         # - sending kitty the SIGUSR1 signal with kill -SIGUSR1 $KITTY_PID
         from_config = [
+          ["paste_actions", "no-op"],
+
           # Font
           ["font_size", "16.0"],
           # kitten choose-fonts

@@ -21,7 +21,7 @@ jobs:
       image: ghcr.io/frantic1048/blend:0.4.6@sha256:aff6c17e75080a68cfa49af16b1fc85e78e186472e4d7eabe458e8e116b92c5a
     steps:
       - name: Harden the runner (Block unapproved outbound calls)
-        uses: step-security/harden-runner@aebdcf6156ab6691adf63218240e476564a1ed4c # v2.23.0
+        uses: step-security/harden-runner@a0aec960f8e7f7f2a0335a089fb53d28a4bedeab # v2.24.0
         with:
           egress-policy: block
           allowed-endpoints: >

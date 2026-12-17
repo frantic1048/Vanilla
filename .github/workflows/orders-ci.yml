@@ -18,7 +18,7 @@ jobs:
   check:
     runs-on: ubuntu-latest
     container:
-      image: ghcr.io/frantic1048/blend:0.4.7@sha256:2d5841622b1d0fa0cf10b5cc92e96e52eb45cbf9a984fc6ad99aef2f1bce9c2c
+      image: ghcr.io/frantic1048/blend:0.4.8@sha256:63e055c4f146e41f38e6e2e4bc4bd8beb71fd3e0b1e6703d147493818e5576db
     steps:
       - name: Harden the runner (Block unapproved outbound calls)
         uses: step-security/harden-runner@aebdcf6156ab6691adf63218240e476564a1ed4c # v2.23.0

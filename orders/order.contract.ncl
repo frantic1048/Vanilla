@@ -7,7 +7,7 @@
 
   Format = std.contract.from_predicate (fun x =>
     std.is_string x &&
-    std.array.elem x ["toml", "json", "jsonc", "yaml", "space_pair_lines", "space_record_lines", "equals_record_lines", "plaintext"]
+    std.array.elem x ["toml", "json", "jsonc", "git_config", "yaml", "space_pair_lines", "space_record_lines", "equals_record_lines", "plaintext"]
   ),
 
   SandboxMode = std.contract.from_predicate (fun x =>

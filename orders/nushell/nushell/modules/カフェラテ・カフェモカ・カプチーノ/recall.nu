@@ -451,12 +451,20 @@ def forget-cmd-entry [command: string] {
     open $nu.history-path | query db "DELETE FROM history WHERE command_line = ?" -p [$command]
 }
 
-# Record a directory visit. Each statement is atomic, so concurrent shells
-# never lose updates; at worst their decay and bump steps interleave.
+# Record a directory visit: decay every score and bump this one in a single
+# statement, so it is one atomic transaction and one WAL fsync per `cd`.
+# `query db` runs one statement on a fresh connection, which rules out
+# BEGIN/COMMIT batches and a per-connection `PRAGMA synchronous`. Existing
+# rows conflict and become `score * decay + bump` (bump is 0 for other dirs);
+# a new dir is inserted with the bump. `WHERE true` resolves the parse
+# ambiguity SQLite documents for upserts fed by SELECT.
 export def add-dir [dir: string] {
-    let db = (open-dirs-db)
-    $db | query db "UPDATE dirs SET score = score * ?" -p [$dir_score_decay]
-    $db | query db "INSERT INTO dirs (path, score) VALUES (?, ?) ON CONFLICT (path) DO UPDATE SET score = score + excluded.score" -p [$dir $dir_score_increment]
+    open-dirs-db | query db "
+        INSERT INTO dirs (path, score)
+        SELECT path, 0 FROM dirs WHERE path <> ?1
+        UNION ALL SELECT ?1, ?3 WHERE true
+        ON CONFLICT (path) DO UPDATE SET score = score * ?2 + excluded.score
+    " -p [$dir $dir_score_decay $dir_score_increment]
 }
 
 # Pick a command from history and insert it into the command line without
